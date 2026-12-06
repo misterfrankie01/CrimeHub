@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}CrimeHub · Board{% endblock %}
+
+{% block content %}
+<h1>Neighbourhood Board</h1>
+<p class="muted">Ranked by: <strong>{{ rule_label }}</strong></p>
+
+<div class="controls">
+  <form method="get" action="{{ url_for('index') }}">
+    <label for="rule">Ranking rule:</label>
+    <select name="rule" id="rule" onchange="this.form.submit()">
+      {% for key, rule in rules.items() %}
+        <option value="{{ key }}" {% if key == rule_key %}selected{% endif %}>
+          {{ rule.label() }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Neighbourhood</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for hood in ranked %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="{{ url_for('neighbourhood', name=hood) }}">{{ hood }}</a></td>
+      <td>{{ scores[hood] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
