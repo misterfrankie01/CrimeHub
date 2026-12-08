@@ -23,3 +23,5 @@ http://127.0.0.1:5000
 - Compare (`/compare`) – pick two neighbourhoods and one crime type to see them side by side.
 
 The app runs locally for now because the data and SQLite file live on your machine. Deployment to PythonAnywhere comes later.
+
+http://127.0.0.1:5000
